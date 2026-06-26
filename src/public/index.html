@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Cart Engine Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Google Fonts: Fira Code & Fira Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Custom Header -->
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+      <h1>TRACKZIO <span>CART ENGINE</span></h1>
+    </div>
+    <div class="tenant-selector">
+      <label for="tenantId">Tenant Session (x-user-id):</label>
+      <div class="tenant-input-wrapper">
+        <input type="text" id="tenantId" value="dev_user_1" placeholder="Enter User ID">
+        <button id="btnSwitchUser" class="btn btn-secondary">Switch Session</button>
+      </div>
+      <div class="preset-users">
+        <span class="preset-badge active" data-user="dev_user_1">User 1</span>
+        <span class="preset-badge" data-user="dev_user_2">User 2</span>
+        <span class="preset-badge" data-user="enterprise_client_abc">Enterprise ABC</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard-grid">
+    
+    <!-- Ingestion Panel -->
+    <section class="card grid-span-4" id="ingestion-section">
+      <div class="card-header">
+        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <h2>Item Ingestion</h2>
+      </div>
+      
+      <div class="preset-products">
+        <h3>Quick Presets</h3>
+        <div class="preset-buttons">
+          <button class="btn btn-sm btn-preset" data-id="prod_kb" data-name="Mechanical Keyboard" data-cat="Electronics" data-price="99.99">Keyboard ($99.99)</button>
+          <button class="btn btn-sm btn-preset" data-id="prod_mouse" data-name="Wireless Mouse" data-cat="Electronics" data-price="49.99">Mouse ($49.99)</button>
+          <button class="btn btn-sm btn-preset" data-id="prod_book" data-name="Clean Code Guide" data-cat="Books" data-price="29.99">Book ($29.99)</button>
+          <button class="btn btn-sm btn-preset" data-id="prod_mug" data-name="Developer Coffee Mug" data-cat="Home" data-price="14.99">Mug ($14.99)</button>
+          <button class="btn btn-sm btn-preset" data-id="prod_stickers" data-name="Sticker Pack" data-cat="Office" data-price="4.99">Sticker ($4.99)</button>
+        </div>
+      </div>
+
+      <form id="ingestion-form" class="form-grid">
+        <div class="form-group">
+          <label for="productId">Product ID</label>
+          <input type="text" id="productId" required placeholder="e.g. prod_kb">
+        </div>
+        <div class="form-group">
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" required placeholder="e.g. Mechanical Keyboard">
+        </div>
+        <div class="form-group">
+          <label for="productCategory">Category</label>
+          <input type="text" id="productCategory" required placeholder="e.g. Electronics">
+        </div>
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="productPrice">Price ($)</label>
+            <input type="number" id="productPrice" step="0.01" min="0" required placeholder="99.99">
+          </div>
+          <div class="form-group">
+            <label for="productQuantity">Quantity</label>
+            <input type="number" id="productQuantity" min="1" step="1" value="1" required placeholder="1">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Add to Cart</button>
+      </form>
+    </section>
+
+    <!-- Cart Viewer Panel -->
+    <section class="card grid-span-4" id="cart-viewer-section">
+      <div class="card-header">
+        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        <h2>Active Cart DB State</h2>
+        <button id="btnClearCart" class="btn btn-danger btn-sm">Clear Cart</button>
+      </div>
+      
+      <div class="cart-items-container">
+        <!-- Rendered dynamically -->
+        <div class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          <p>Cart is currently empty in MongoDB.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Pricing Summary Panel -->
+    <section class="card grid-span-4" id="checkout-section">
+      <div class="card-header">
+        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <h2>Campaign Checkout Summary</h2>
+      </div>
+      
+      <div class="receipt-container">
+        <div class="receipt-header">
+          <div class="receipt-title">CHECKOUT RECEIPT</div>
+          <div class="receipt-user" id="summaryUserId">USER: -</div>
+        </div>
+        <div class="receipt-divider"></div>
+        
+        <div class="receipt-line">
+          <span>Subtotal (Before Discounts)</span>
+          <span class="metric font-mono" id="subtotalBefore">-</span>
+        </div>
+        
+        <!-- Bulk discounts breakdown -->
+        <div id="bulkSavingsContainer" class="receipt-savings-group">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="receipt-line">
+          <span>Subtotal (After Bulk)</span>
+          <span class="metric font-mono" id="subtotalAfterBulk">-</span>
+        </div>
+        
+        <div class="receipt-divider dotted"></div>
+
+        <!-- Campaign pricing applied -->
+        <div id="campaignSavingsContainer" class="receipt-savings-group">
+          <!-- Dynamically populated -->
+        </div>
+        
+        <div class="receipt-divider dotted"></div>
+
+        <div class="receipt-line font-bold">
+          <span>Total Savings</span>
+          <span class="metric font-mono text-green" id="totalSavings">-</span>
+        </div>
+
+        <div class="receipt-line font-bold text-lg">
+          <span>Final Total</span>
+          <span class="metric font-mono text-indigo" id="finalTotal">-</span>
+        </div>
+        
+        <!-- Gift reward banner -->
+        <div id="giftRewardBanner" class="gift-banner hidden">
+          <svg class="gift-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <div class="gift-content">
+            <span class="gift-title">Free Gift Unlocked!</span>
+            <span class="gift-desc" id="giftItemName">Mystery Gift Box ($0.00)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Console Monitor Panel -->
+    <section class="card grid-span-12" id="console-monitor-section">
+      <div class="card-header">
+        <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 12 13 18 7"/><polyline points="12 7 18 7 18 13"/></svg>
+        <h2>System Monitor & TTL Index Diagnostics</h2>
+        <div class="status-indicator">
+          <span class="status-dot green"></span>
+          <span id="connectionStatus">API Active</span>
+        </div>
+      </div>
+      <div class="monitor-content">
+        <div class="diagnostics-grid">
+          <div class="diag-item">
+            <span class="diag-label">Isolated Session:</span>
+            <span class="diag-value font-mono text-indigo" id="diagSession">-</span>
+          </div>
+          <div class="diag-item">
+            <span class="diag-label">Cart Expiration TTL:</span>
+            <span class="diag-value font-mono text-yellow" id="diagTTL">No active cart TTL</span>
+          </div>
+          <div class="diag-item">
+            <span class="diag-label">MongoDB Cleanup index:</span>
+            <span class="diag-value text-green">Index ACTIVE: expiresAfterSeconds: 0</span>
+          </div>
+        </div>
+        <div class="logs-console">
+          <div class="console-header">
+            <span>CONSOLE STREAM (AUDITING LOGS)</span>
+            <button id="btnClearLogs" class="btn btn-sm btn-secondary">Clear Console</button>
+          </div>
+          <div class="console-body" id="logsOutput">
+            <div class="log-line log-info">System initialized. Awaiting user input...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Trackzio Adaptive E-Commerce Cart Engine Dashboard &copy; 2026. Built with Node.js, Express, and MongoDB.</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
